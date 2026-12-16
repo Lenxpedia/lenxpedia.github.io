@@ -1,0 +1,769 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lenxpedia Studios 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: OTT shell — slim icon rail left, full-bleed hero with featured strip, rows of 9:16 posters, hover-expand cards, detail sheet. */
+:root{
+  --bg:#071A1D; --surface:#0E2B30; --surface-2:#143A40; --line:#1E474D;
+  --fg:#F4EDE4; --muted:#8FB3B0; --soft:#CFE0DD;
+  --accent:#FF7A3D; --accent-2:#3CC7B8; --on-accent:#1A0A02;
+  --display:"Big Shoulders Display","Oswald","Arial Narrow",sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --rail:72px; --card-w:clamp(128px,14vw,180px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:6px}
+
+/* rail */
+.rail{position:fixed;left:0;top:0;bottom:0;width:calc(var(--rail) + env(safe-area-inset-left,0px));padding-left:env(safe-area-inset-left,0px);padding-top:calc(20px + env(safe-area-inset-top,0px));z-index:40;display:flex;flex-direction:column;align-items:center;background:linear-gradient(90deg,var(--bg) 30%,transparent)}
+.mark{font-family:var(--display);font-weight:900;font-size:26px;line-height:1;letter-spacing:.02em}
+.mark b{color:var(--accent)}
+.rail nav{display:flex;flex-direction:column;gap:6px;margin-top:44px}
+.rail a{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--muted);text-decoration:none}
+.rail a:hover{color:var(--fg);background:var(--surface-2)}
+.rail svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+main{padding-left:calc(var(--rail) + env(safe-area-inset-left,0px))}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{position:relative;min-height:min(80vh,720px);display:flex;align-items:center;justify-content:space-between;gap:32px;overflow:hidden;isolation:isolate;padding-block:96px 40px}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media video{width:100%;height:100%;object-fit:cover;filter:blur(36px) brightness(.55) saturate(1.25);transform:scale(1.25)}
+.reel{position:relative;flex:0 0 auto;height:min(66vh,580px);aspect-ratio:9/16;max-width:100%;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08);margin-right:clamp(0px,5vw,72px)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block;background:var(--surface)}
+.reel-tag{position:absolute;top:10px;left:10px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:5px;display:flex;align-items:center;gap:6px}
+.reel-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.reel-snd{position:absolute;right:10px;bottom:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.55);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}
+.reel-snd svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14) translateX(-2%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 0%,rgba(7,26,29,.82) 30%,rgba(7,26,29,.1) 65%),linear-gradient(0deg,var(--bg) 0%,transparent 40%),radial-gradient(38% 55% at 80% 45%,rgba(255,122,61,.22),transparent 70%)}
+.hero-copy{max-width:520px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2)}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(54px,9vw,112px);line-height:.86;margin:0;text-transform:uppercase}
+.hero h1 span{display:block;font-size:.42em;font-weight:600;letter-spacing:.32em;color:var(--muted);margin-top:8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;font-weight:600}
+.meta i{font-style:normal;color:var(--muted)}
+.hero p{margin:0;color:var(--soft);max-width:46ch}
+.tags{color:var(--muted);font-size:14px}
+.ctas{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:10px;padding:13px 24px;font-weight:700;font-size:15px;text-decoration:none}
+.btn-play{background:var(--accent);color:var(--on-accent)}
+.btn-play:hover{background:#FF9160}
+.btn-ghost:hover{background:var(--line)}
+.btn-ghost{background:var(--surface-2);color:var(--fg)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.feat{display:flex;gap:8px;align-items:flex-end}
+.feat button{width:64px;aspect-ratio:9/16;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;background:var(--surface);opacity:.75;transition:opacity .2s,border-color .2s,transform .2s}
+.feat button:hover{opacity:1;border-color:var(--accent);transform:translateY(-4px)}
+.feat img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* rows */
+.rows{display:flex;flex-direction:column;gap:34px;padding-block:8px 56px}
+html{scroll-behavior:smooth}
+#categories{scroll-margin-top:calc(24px + env(safe-area-inset-top,0px))}
+.row h2{font-size:19px;font-weight:700;margin:0 0 12px;display:flex;align-items:baseline;gap:12px}
+.row h2 small{font-size:13px;font-weight:500;color:var(--muted)}
+.track{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;padding-block:22px 26px;margin-block:-22px -26px;padding-inline:4px;margin-inline:-4px;scroll-snap-type:x proximity;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+
+.card{position:relative;flex:0 0 var(--card-w);aspect-ratio:9/16;max-width:100%;border:0;padding:0;border-radius:10px;overflow:hidden;background:var(--surface);scroll-snap-align:start;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;text-align:left}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 6s linear}
+.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.card.playing video{opacity:1}
+.card .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.35) 38%,transparent 60%)}
+.card .ttl{position:absolute;left:10px;right:10px;bottom:10px;font-family:var(--display);font-weight:800;font-size:21px;line-height:.98;text-transform:uppercase;transition:opacity .25s}
+.card .brand{display:block;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--accent-2);margin-bottom:4px}
+.card .info{position:absolute;left:0;right:0;bottom:0;padding:10px;background:rgba(12,12,12,.94);transform:translateY(100%);transition:transform .3s;font-size:12px;color:var(--muted);line-height:1.35}
+.card .info strong{display:block;color:var(--fg);font-size:13px;margin-bottom:2px}
+.card .prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);z-index:2}
+@media (hover:hover){
+  .card:hover,.card:focus-visible{transform:scale(1.1);z-index:5;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+  .card:hover img{transform:scale(1.15)}
+  .card:hover .info{transform:none}
+  .card:hover .ttl{opacity:0}
+  .card:hover .prog{width:100%;transition:width 6s linear}
+}
+
+.rank{flex:0 0 calc(var(--card-w) + 50px);display:flex;align-items:flex-end;scroll-snap-align:start}
+.rank .n{font-family:var(--display);font-weight:900;font-size:clamp(110px,13vw,170px);line-height:.72;color:var(--bg);-webkit-text-stroke:2px var(--muted);margin-right:-16px}
+.rank .card{z-index:1}
+.rank .card:hover{z-index:5}
+
+.cats{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:16px}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;min-width:130px;height:76px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(135deg,var(--surface-2),var(--surface));font-family:var(--display);font-weight:800;font-size:23px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;line-height:1}
+.cat small{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:.06em;margin-top:6px}
+.cat:hover{color:var(--fg)}
+.cat[aria-pressed="true"]{color:var(--fg);border-color:var(--accent);background:linear-gradient(135deg,rgba(255,255,255,.14),var(--surface))}
+
+/* brands */
+.marquee{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee::-webkit-scrollbar{display:none}
+.marquee.dragging{cursor:grabbing}
+.marquee-track{display:flex;width:max-content}
+.marquee img{-webkit-user-drag:none;user-select:none}
+.marquee-set{display:flex;align-items:center;gap:64px;padding-right:64px}
+@keyframes marq{to{transform:translateX(-50%)}}
+.logo-old{min-height:76px;padding:10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:800;font-size:20px;line-height:1;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+.logo{flex:0 0 auto;display:flex;align-items:center;height:72px;font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.06em;line-height:1;color:var(--soft);text-transform:uppercase;white-space:nowrap;opacity:.75;transition:opacity .2s}
+.logo:hover{opacity:1}
+.logo img{height:28px;width:auto;display:block;filter:brightness(0) invert(1)}
+.logo img.tall{height:64px}
+.logo img.mid{height:40px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.hero-copy>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.hero-media{animation:fadein 1.2s .5s ease both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes settle{from{transform:translateY(42px)}to{transform:none}}
+.hero-copy>:nth-child(2){animation-delay:.1s}
+.hero-copy>:nth-child(3){animation-delay:.2s}
+.hero-copy>:nth-child(4){animation-delay:.3s}
+.hero-copy>:nth-child(5){animation-delay:.4s}
+.hero-copy>:nth-child(6){animation-delay:.5s}
+.reel{animation:pop 1s .55s cubic-bezier(.2,.8,.2,1) both}
+.sheet.anim{animation:pop .35s cubic-bezier(.2,.8,.2,1) both}
+.sheet.anim .poster{animation:pop .5s .05s cubic-bezier(.2,.8,.2,1) both}
+/* Detail window: title lands low, then the block glides up as details and video arrive */
+.sheet.anim .sheet-copy{animation:settle .7s .75s cubic-bezier(.2,.8,.2,1) both}
+.sheet.anim .sheet-copy>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.sheet.anim .sheet-copy>:nth-child(1){animation-delay:.12s}
+.sheet.anim .sheet-copy>:nth-child(2){animation-delay:.2s}
+.sheet.anim .sheet-copy>:nth-child(3){animation-delay:.85s}
+.sheet.anim .sheet-copy>:nth-child(4){animation-delay:.95s}
+.sheet.anim .sheet-bg{animation:fadein .8s .3s ease both}
+.sheet.anim .poster video{animation:fadein .6s 1.1s ease both}
+.sheet.anim .tabs,.sheet.anim .panel{animation:rise .55s 1.05s cubic-bezier(.2,.8,.2,1) both}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;align-items:center;background:var(--surface);border-radius:16px;padding:28px}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;border-radius:12px}
+.about h2{font-family:var(--display);font-size:clamp(36px,5vw,56px);font-weight:900;line-height:.95;margin:0 0 14px;text-transform:uppercase}
+.about p{margin:0 0 12px;color:var(--soft);max-width:60ch}
+.pipeline{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pipeline span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--surface-2)}
+.stats{display:flex;gap:28px;margin-top:20px;flex-wrap:wrap}
+.stats b{display:block;font-family:var(--display);font-size:40px;font-weight:900;line-height:1;color:var(--accent-2)}
+.stats span{font-size:13px;color:var(--muted)}
+
+.contact{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-block:28px 40px;color:var(--muted)}
+.contact h3{font-family:var(--display);font-size:32px;font-weight:800;margin:0;color:var(--fg);text-transform:uppercase}
+.reach{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn svg.line{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* detail sheet */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(3,14,16,.82);backdrop-filter:blur(6px)}
+#brandModal{z-index:79}
+.brand-sheet{padding:28px}
+.brand-head{display:flex;align-items:center;gap:18px;margin-bottom:22px;padding-right:44px}
+.brand-head h3{font-family:var(--display);font-weight:900;font-size:clamp(30px,5vw,48px);line-height:.95;margin:4px 0 0;text-transform:uppercase;text-wrap:balance}
+#bLogo:empty{display:none}
+#bLogo img{display:block;height:44px;width:auto;max-width:160px;filter:brightness(0) invert(1)}
+#bLogo img.tall{height:64px}
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding-top:6px}
+.brand-grid .card{width:100%}
+.sheet.anim .brand-grid .card{animation:rise .5s .15s cubic-bezier(.2,.8,.2,1) both}
+.logo{background:none;border:0;padding:0;cursor:pointer}
+@media (max-width:760px){.brand-sheet{padding:20px 16px}.brand-head{flex-direction:column;align-items:flex-start;gap:12px}.brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sheet{position:relative;width:min(880px,100%);max-height:100%;overflow:auto;background:var(--surface);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.sheet-top{position:relative;display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:28px;padding:28px;isolation:isolate;overflow:hidden}
+.sheet-bg{position:absolute;inset:-40px;z-index:-1;background-size:cover;background-position:center;filter:blur(40px) saturate(1.2);opacity:.35}
+.sheet.wide .sheet-top{grid-template-columns:minmax(0,1fr)}
+.sheet.wide .poster{aspect-ratio:16/9}
+.sheet.wide .sheet-copy{align-self:start}
+.poster{position:relative;display:block;aspect-ratio:9/16;max-width:100%;border-radius:12px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Full screen shows the whole film (vertical stays vertical), never a cropped zoom */
+video:fullscreen{object-fit:contain;background:#000}
+video:-webkit-full-screen{object-fit:contain;background:#000}
+.poster .pl{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.18);transition:background .2s}
+.poster .pl span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--on-accent)}
+.poster .pl svg{width:26px;height:26px;fill:currentColor;margin-left:4px}
+.poster:hover .pl{background:rgba(0,0,0,.05)}
+.poster.full .pl{display:none}
+.sheet-copy{display:flex;flex-direction:column;gap:12px;align-self:center;min-width:0}
+.sheet-copy h3{font-family:var(--display);font-weight:900;font-size:clamp(36px,6vw,60px);line-height:.9;margin:0;text-transform:uppercase;text-wrap:balance}
+.sheet-copy p{margin:0;color:var(--soft)}
+.x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);font-size:18px;line-height:1;z-index:2}
+.tabs{display:flex;gap:24px;padding:0 28px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;padding:12px 0;color:var(--muted);font-weight:600;border-bottom:2px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--fg);border-color:var(--fg)}
+.panel{padding:18px 28px 26px}
+.panel .card{--card-w:118px}
+.panel .card .ttl{font-size:17px}
+.credits{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px;margin:0}
+.credits dt{color:var(--muted)}
+.credits dd{margin:0}
+
+@media (max-width:760px){
+  :root{--rail:0px;--card-w:126px}
+  .rail{top:auto;bottom:0;left:0;right:0;height:auto;width:auto;flex-direction:row;padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(7,26,29,.94);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+  .rail .mark{display:none}
+  .rail nav{flex-direction:row;margin:0;width:100%;justify-content:space-around}
+  main{padding-bottom:80px}
+  .hero{min-height:620px;padding-block:260px 28px;align-items:flex-end}
+  .hero-media{display:none}
+  .reel{position:absolute;inset:0;height:auto;width:100%;border-radius:0;margin:0;z-index:-2;border:0;box-shadow:none}
+  .reel-tag{top:calc(12px + env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px))}
+  .reel-snd{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;right:max(16px,env(safe-area-inset-right,0px))}
+  .hero::after{background:linear-gradient(0deg,var(--bg) 15%,rgba(7,26,29,.55) 55%,rgba(7,26,29,.2))}
+  .feat{display:none}
+  .about{grid-template-columns:1fr;padding:18px}
+  .about img{max-width:320px}
+  .sheet-top{grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:16px;padding:20px 16px}
+  .sheet-copy .ctas .btn{padding:11px 16px}
+  .tabs,.panel{padding-left:16px;padding-right:16px}
+}
+@media (max-width:420px){
+  .sheet-top{grid-template-columns:1fr}
+  .poster{width:170px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Breathing room: wider margins, more space between sections, quieter labels */
+:root{--card-w:clamp(140px,13vw,200px)}
+@media (min-width:761px){
+  .gut{padding-left:max(clamp(28px,5.5vw,96px),env(safe-area-inset-left,0px));padding-right:max(clamp(28px,5.5vw,96px),env(safe-area-inset-right,0px))}
+}
+.hero{padding-block:clamp(120px,14vh,160px) clamp(56px,8vh,96px)}
+.hero-copy{gap:18px}
+.hero p{line-height:1.65}
+.ctas{margin-top:14px;gap:14px}
+.rows{gap:clamp(72px,9vw,128px);padding-block:clamp(24px,3vw,40px) clamp(80px,10vw,140px)}
+.row h2{font-family:var(--display);font-size:clamp(26px,2.6vw,36px);font-weight:800;line-height:1;letter-spacing:.03em;text-transform:uppercase;color:var(--fg);margin:0 0 26px;gap:18px;flex-wrap:wrap}
+.row h2 small{font-family:var(--body);font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--muted)}
+.track{gap:18px}
+.cats{gap:14px;margin-bottom:32px}
+.cat{height:92px;min-width:150px;padding:0 28px;border-color:var(--surface-2);background:var(--surface)}
+.cat[aria-pressed="true"]{border-color:var(--accent-2);background:var(--surface-2)}
+.marquee-set{gap:88px;padding-right:88px}
+.about{padding:clamp(28px,4.5vw,64px);gap:clamp(36px,6vw,88px);border-radius:20px}
+.about p{line-height:1.7}
+.contact{padding-block:clamp(48px,6vw,80px) clamp(64px,8vw,100px);gap:28px}
+@media (max-width:760px){.rows{gap:64px}.row h2{margin-bottom:18px}.track{gap:12px}}
+
+/* Intro: aperture frames the name, holds, fires, opens onto the page */
+#intro{position:fixed;inset:0;z-index:200;background:#071A1D}
+.rail .intro-btn{display:grid;place-items:center;width:44px;height:44px;margin-top:14px;border:0;border-radius:50%;background:var(--accent);color:var(--on-accent);cursor:pointer;box-shadow:0 0 0 5px rgba(255,122,61,.18);transition:box-shadow .2s}
+.rail .intro-btn:hover{box-shadow:0 0 0 7px rgba(255,122,61,.3)}
+.rail .intro-btn svg{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.rail .intro-btn:hover svg{transform:rotate(120deg)}
+.rail .intro-btn[disabled]{opacity:.5;cursor:default}
+@media (max-width:760px){.rail .intro-btn{margin-top:0;width:40px;height:40px}}
+#intro svg{display:block;width:100%;height:100%}
+html.intro-playing{overflow:hidden}
+html.intro-playing .hero-copy>*,html.intro-playing .reel,html.intro-playing .hero-media{animation-play-state:paused}
+</style>
+<script>document.documentElement.classList.add("intro-playing");</script>
+
+<div id="intro" aria-hidden="true"><svg></svg></div>
+<aside class="rail">
+  <div class="mark">L<b>X</b></div>
+  <nav aria-label="Sections">
+    <a href="#top" title="Home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+    <a href="#categories" title="Categories" aria-label="Categories"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></a>
+    <a href="#brands" title="Brands" aria-label="Brands"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.3 9.2l6.1-.6z"/></svg></a>
+    <a href="#about" title="About" aria-label="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></a>
+    <a href="#contact" title="Contact" aria-label="Contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+    <button class="intro-btn" id="replayIntro" type="button" title="Play the intro" aria-label="Play the intro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"/></svg></button>
+  </nav>
+</aside>
+
+<main id="top">
+  <section class="hero gut">
+    <div class="hero-media"><video src="clips/showreel-bg.mp4" muted autoplay loop playsinline aria-hidden="true"></video></div>
+    <div class="hero-copy">
+      <span class="eyebrow">Video production house · Since 2022</span>
+      <h1>Lenxpedia<span>Studios</span></h1>
+      <div class="meta">Commercials <i>·</i> Shooting worldwide <i>·</i> Script to screen</div>
+      <p>We take brand films from the first line of script through the shoot and the final edit. Four years of commercials for restaurants, gyms, developers, car brands and sports leagues.</p>
+      <div class="tags">Real Estate | F&amp;B | Automotive | Sports | Fashion</div>
+      <div class="ctas">
+        <a class="btn btn-play" href="#contact">Work with us</a>
+        <a class="btn btn-ghost" href="#categories">Browse the work</a>
+      </div>
+    </div>
+    <div class="reel"><video id="reelVid" src="clips/showreel.mp4" poster="thumbs/showreel.jpg" muted autoplay loop playsinline aria-label="Lenxpedia Studios showreel"></video><span class="reel-tag">Showreel</span><button class="reel-snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndWave" d="M23 9l-6 6M17 9l6 6"/></svg><span id="sndTxt">Sound off</span></button></div>
+  </section>
+
+  <section class="gut" id="brands" style="padding-block:clamp(28px,4vw,56px) clamp(40px,6vw,88px)">
+    <div class="row"><h2>Brands we've worked with</h2></div>
+    <div class="marquee"><div class="marquee-track" id="brandGrid"></div></div>
+  </section>
+
+  <div class="rows gut" id="work"></div>
+
+  <section class="gut" id="about" style="padding-block:clamp(48px,7vw,110px) clamp(64px,9vw,130px)">
+    <div class="about">
+      <img src="thumbs/behind-the-lens.jpg" alt="Lenxpedia Studios filmmaker on set with a camera and headphones">
+      <div>
+        <span class="eyebrow">Behind the lens</span>
+        <h2>We make the whole film</h2>
+        <p>Lenxpedia Studios is a video production house run by a filmmaker and storyteller who has been shooting commercials since 2022, with a dedicated editor alongside.</p>
+        <p>We write the script, plan the shoot, film it and cut it. Brands get a finished film ready to publish. Posting and social media management stay with the brand's own team.</p>
+        <div class="pipeline"><span>Scripting</span><span>Pre-production</span><span>Shooting</span><span>Editing</span><span>Colour &amp; sound</span></div>
+        <div class="stats"><div><b>4</b><span>years in production</span></div><div><b id="statFilms">23</b><span>films on this site</span></div><div><b>Worldwide</b><span>where we shoot</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="contact gut" id="contact">
+    <div><h3>Have a film in mind?</h3>Commercials, brand films and campaign reels.</div>
+    <div class="reach">
+      <a class="btn btn-ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lenxpedia@gmail.com&amp;su=New%20project%20enquiry" target="_blank" rel="noopener"><svg class="line" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email lenxpedia@gmail.com</a>
+      <a class="btn btn-play" href="https://wa.me/918790758300" target="_blank" rel="noopener">WhatsApp +91 87907 58300</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/lenxpedia.studios/" target="_blank" rel="noopener">Instagram · @lenxpedia.studios</a>
+    </div>
+  </footer>
+</main>
+
+<div class="modal" id="brandModal" hidden role="dialog" aria-modal="true" aria-labelledby="bTitle">
+  <div class="sheet brand-sheet">
+    <button class="x" id="bClose" aria-label="Close">✕</button>
+    <div class="brand-head"><div id="bLogo"></div><h3 id="bTitle"></h3></div>
+    <div class="brand-grid" id="bGrid"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <button class="x" id="mClose" aria-label="Close">✕</button>
+    <div class="sheet-top">
+      <div class="sheet-bg" id="mBg"></div>
+      <a class="poster" id="mPoster" target="_blank" rel="noopener"><img id="mImg" alt=""><video id="mVid" muted loop playsinline hidden></video><span class="pl"><span><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></span></a>
+      <div class="sheet-copy">
+        <span class="eyebrow" id="mBrand"></span>
+        <h3 id="mTitle"></h3>
+        <div class="meta" id="mMeta"></div>
+        <p id="mDesc"></p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-more" aria-selected="true">More like this</button>
+      <button role="tab" id="tab-credits" aria-selected="false">Credits</button>
+    </div>
+    <div class="panel" id="pMore"><div class="track" id="mMore"></div></div>
+    <div class="panel" id="pCredits" hidden><dl class="credits" id="mCredits"></dl></div>
+  </div>
+</div>
+
+<script>
+// Catalogue: every film is hosted on the site. id names its files: thumbs/<id>.jpg, clips/<id>.mp4 (hover), clips/full/<id>.mp4.
+const P = [
+  {id:"Bo26RnfMu7A",b:"Emaar",t:"Motion Graphic Explainer",c:"Real Estate",d:"A motion graphic explainer for Emaar's Valley development."},
+  {id:"ECmrhc0qIfg",b:"Palm Arabia",t:"Penthouse Montage",c:"Real Estate",d:"A montage film of a Palm Arabia penthouse."},
+  {id:"MNcRbQSBCxY",b:"Prime Estate",t:"Real Estate UGC",c:"Real Estate",d:"Creator-style UGC content for Prime Estate."},
+  {id:"tosh-chicken65",b:"Tosh-e-Dan",t:"Chicken 65",c:"F&B",d:"Cinematic close-ups of Tosh-e-Dan's Chicken 65, cut to a trending track."},
+  {id:"tosh-chicken-leg",b:"Tosh-e-Dan",t:"Tandoori Chicken Leg",c:"F&B",d:"Chargrilled tandoori chicken leg at Tosh-e-Dan, shot cinematic and cut to a trending track."},
+  {id:"tosh-fish",b:"Tosh-e-Dan",t:"Fish Tikka",c:"F&B",d:"Marinated fish tikka off the grill at Tosh-e-Dan, cut to a trending track."},
+  {id:"tosh-sweet",b:"Tosh-e-Dan",t:"Double ka Meetha with Rabri",c:"F&B",d:"Saffron rabri poured over Tosh-e-Dan's double ka meetha, cut to a trending track."},
+  {id:"tosh-cocktails",b:"Tosh-e-Dan",t:"Signature Cocktails",c:"F&B",d:"Bar shots and signature drinks at Tosh-e-Dan, cut to a trending track."},
+  {id:"laham",b:"Laham",t:"Restaurant Reel",c:"F&B",d:"A restaurant film for Laham."},
+  {id:"asli-affair",b:"Asli Affair",t:"Restaurant Reel",c:"F&B",d:"A restaurant film for Asli Affair."},
+  {id:"leela-biryani",b:"Leela Restaurant",t:"Hyderabadi Biryani",c:"F&B",d:"The making of Leela Restaurant's Hyderabadi biryani, from the first layer to the final dum."},
+  {id:"mGWWbhqTYvE",b:"4 Season",t:"Nahari",c:"F&B",d:"A food film for 4 Season's nahari."},
+  {id:"STcJdOiXQ_I",b:"Delite Kitchen",t:"Kebabs",c:"F&B",d:"A menu reel for Delite Kitchen's kebabs."},
+  {id:"hmASZ6kYNvM",b:"Al Maharaja Catering",t:"Wedding Food Service",c:"F&B",d:"Al Maharaja Catering serving guests at a wedding."},
+  {id:"evo-sizzler",b:"EVO Cafe",t:"Steak Sizzler",c:"F&B",d:"EVO Cafe's steak sizzler with fries and sautéed vegetables."},
+  {id:"evo-soup",b:"EVO Cafe",t:"Cream Soup",c:"F&B",d:"EVO Cafe's cream soup, served with garlic bread."},
+  {id:"hoh-ad",b:"House of Happiness",t:"Brand Ad",c:"F&B",d:"An ad film for House of Happiness."},
+  {id:"hoh-founder",b:"House of Happiness",t:"Founder's Story",c:"F&B",d:"A personal film about the founder of House of Happiness."},
+  {id:"9VojUL6dvdA",b:"House of Happiness",t:"Cakes Introduction",c:"F&B",d:"An introduction film for House of Happiness cakes."},
+  {id:"barfi-elite",b:"Barfi Elite",t:"Ambience Film",c:"F&B",d:"An ambience film capturing the space at Barfi Elite."},
+  {id:"redrose-influencer",b:"Red Rose Mart",t:"Influencer Collab",c:"F&B",d:"An influencer collab for Red Rose Mart, shot and edited by Lenxpedia Studios."},
+  {id:"AEvr8sB4Des",b:"Ingens Motors",t:"Lamborghini Urus",c:"Automotive",d:"A hype reel for a Lamborghini Urus sold by Ingens Motors."},
+  {id:"NxqAgHy8ikg",b:"Ingens Motors",t:"BMW i7 Delivery",c:"Automotive",d:"A delivery day film for a BMW i7 sold by Ingens Motors."},
+  {id:"ingens-lexus",b:"Ingens Motors",t:"Lexus Delivery",c:"Automotive",d:"A delivery day film for a Lexus sold by Ingens Motors."},
+  {id:"ingens-mercedes",b:"Ingens Motors",t:"Mercedes Delivery",c:"Automotive",d:"A delivery day film for a Mercedes sold by Ingens Motors."},
+  {id:"CfVS8YzLbJE",b:"Cars & Coffee",t:"Mercedes Old vs New",c:"Automotive",d:"A hype edit from the Cars & Coffee meet, putting old and new Mercedes models side by side."},
+  {id:"cc-impala",b:"Cars & Coffee",t:"Impala",c:"Automotive",d:"A cinematic hype edit of an Impala at the Cars & Coffee meet."},
+  {id:"cc-mustang-bmw",b:"Cars & Coffee",t:"NFS Mustang × BMW",c:"Automotive",d:"A Need for Speed–style hype edit of a Mustang and a BMW at the Cars & Coffee meet."},
+  {id:"cc-yamaha",b:"Cars & Coffee",t:"Yamaha RX 100",c:"Automotive",d:"A cinematic hype edit of a Yamaha RX 100 at the Cars & Coffee meet."},
+  {id:"royal-enfield-bear",b:"Anwaar",t:"Royal Enfield Bear Delivery",c:"Automotive",d:"An influencer collab: Anwaar takes delivery of his Royal Enfield Bear."},
+  {id:"T7Ok-Id9Z2M",b:"Rugby Premier League",t:"Match Day Cover",c:"Sports",d:"Match day coverage for the Rugby Premier League."},
+  {id:"G3QMHllqDnw",b:"Legacy Fight Club",t:"Fight Night Cover",c:"Sports",d:"Fight night coverage from Legacy Fight Club Season 1, Hyderabad."},
+  {id:"lfc-montage",b:"Legacy Fight Club",t:"Day 1: Event Montage",c:"Sports",d:"The whole of day one at Legacy Fight Club Season 1, Hyderabad: arena, crowd, fights and finish."},
+  {id:"lfc-featured",b:"Legacy Fight Club",t:"Day 1: Featured Bout",c:"Sports",d:"One full match from day one of Legacy Fight Club Season 1, Hyderabad."},
+  {id:"lfc-highlights",b:"Legacy Fight Club",t:"Day 1: Fight Highlights",c:"Sports",d:"Highlights of a men's bout from day one of Legacy Fight Club Season 1, Hyderabad."},
+  {id:"lfc-womens",b:"Legacy Fight Club",t:"Day 1: Women's Bout",c:"Sports",d:"The women's match from day one of Legacy Fight Club Season 1, Hyderabad."},
+  {id:"yKrwgsUn4p0",b:"JP Open Tournament",t:"Match Day Reel",c:"Sports",d:"A match day cover reel from the JP Open Tournament."},
+  {id:"fitflash-rebalancez",b:"FitFlash × Rebalancez",t:"Basketball Collab",c:"Sports",d:"An influencer collab on the basketball court for FitFlash and Rebalancez."},
+  {id:"3fQq8kknknc",b:"Gamers Guild",t:"Sim Racing Reel",c:"Esports",d:"A sim racing console reel for Gamers Guild."},
+  {id:"gg-montage",b:"Gamers Guild",t:"Trending Montage",c:"Esports",d:"A trending-format montage for Gamers Guild."},
+  {id:"Y_16h8J7z8c",b:"Jash-e-Bazaar",t:"Indian Expo, Day 1",c:"Events",d:"Day one coverage of the Jash-e-Bazaar Indian expo."},
+  {id:"abidis-event-1",b:"Abidi's",t:"Speaker Evening, Part 1",c:"Events",d:"A speaker evening at Abidi's restaurant: a talk from a guest of honour, then dinner."},
+  {id:"abidis-event-2",b:"Abidi's",t:"Speaker Evening, Part 2",c:"Events",d:"More from the speaker evening at Abidi's restaurant."},
+  {id:"v2-sauna",b:"V2 Fitness Zone",t:"Sauna with Apeksha",c:"Fitness",d:"A sauna session reel with Apeksha at V2 Fitness Zone."},
+  {id:"v2-treadmill",b:"V2 Fitness Zone",t:"Treadmill with Bandhavi",c:"Fitness",d:"A treadmill session reel with Bandhavi at V2 Fitness Zone."},
+  {id:"v2-apeksha-workout",b:"V2 Fitness Zone",t:"Workout with Apeksha",c:"Fitness",d:"A workout reel with Apeksha at V2 Fitness Zone."},
+  {id:"v2-recovery",b:"V2 Fitness Zone",t:"Recovery Zone",c:"Fitness",d:"A recovery and wellness reel with April Joyce at V2 Fitness Zone."},
+  {id:"v2-apeksha",b:"V2 Fitness Zone",t:"Cardio with Apeksha",c:"Fitness",d:"A cardio session reel with Apeksha at V2 Fitness Zone."},
+  {id:"v2-marred",b:"V2 Fitness Zone",t:"Marred Hype Reel",c:"Fitness",d:"A hype edit with Marred training at V2 Fitness Zone."},
+  {id:"v2-backday",b:"V2 Fitness Zone",t:"Back Day Influencer Reel",c:"Fitness",d:"An influencer collab reel shot at V2 Fitness Zone."},
+  {id:"KpsyopS0DdY",b:"Muscle Hunk Gym",t:"Hype Video",c:"Fitness",d:"A high-energy hype edit for Muscle Hunk Gym."},
+  {id:"Sax-pwt4-PU",b:"Body Beast Gym × FitnessFuel",t:"Influencer Workout",c:"Fitness",d:"An influencer workout with FitnessFuel, shot at Body Beast Gym."},
+  {id:"freiq",b:"FREIQ",t:"Fashion Reel",c:"Fashion",d:"A fashion reel for FREIQ."},
+  {id:"SZ2rNBQNb6k",b:"HypeHaven",t:"Merch Drop Collab",c:"Fashion",d:"An influencer collab reel for a HypeHaven merch drop."},
+  {id:"XQn9y3NErOc",b:"Luxury fashion",t:"Luxury UGC",c:"Fashion",d:"A luxury UGC video for a fashion label."},
+  {id:"pb-esha",b:"Papa Bears",t:"Spa Day with Esha",c:"Beauty",d:"An influencer collab with Esha at Papa Bears salon."},
+  {id:"pb-hair",b:"Papa Bears",t:"Hair Treatment",c:"Beauty",d:"An influencer collab showing a hair treatment at Papa Bears salon."},
+  {id:"pb-facial",b:"Papa Bears",t:"Hydra Facial",c:"Beauty",d:"An influencer collab showing a hydra facial at Papa Bears salon."},
+  {id:"pb-nails",b:"Papa Bears",t:"Nail Reel",c:"Beauty",d:"An influencer collab showing nail art at Papa Bears salon."},
+  {id:"ikea",b:"IKEA",t:"Campaign Film",c:"Campaigns",d:"A campaign film for IKEA about helping people in need.",wide:true,via:"An agency"},
+  {id:"fv2NLuxN2Ew",b:"SIO",t:"Storytelling Film",c:"Campaigns",d:"A storytelling awareness film for SIO."},
+  {id:"K8Ty-eRs4t0",b:"Sapphire Dental Clinic",t:"Orthodontics Explainer, Part 1",c:"Medical",d:"An orthodontics explainer for Sapphire Dental Clinic."},
+  {id:"cN31K_DDXqc",b:"Sapphire Dental Clinic",t:"Orthodontics Explainer, Part 2",c:"Medical",d:"A second orthodontics explainer for Sapphire Dental Clinic."},
+  {id:"jr-ntr",b:"Kamal Watch Co.",t:"Jr NTR",c:"Celebrity",d:"Jr NTR collects his Rolex at Kamal Watch Co., Hyderabad. Shot and edited for Kamal Watch Co."},
+  {id:"mohammed-siraj",b:"Kamal Watch Co.",t:"Mohammed Siraj",c:"Celebrity",d:"Mohammed Siraj picks out a Rolex at Kamal Watch Co., Hyderabad. Shot and edited for Kamal Watch Co."},
+  {id:"sania-mirza",b:"Kamal Watch Co.",t:"Sania Mirza",c:"Celebrity",d:"Sania Mirza's Rolex visit at Kamal Watch Co., Hyderabad. Shot and edited for Kamal Watch Co."},
+  {id:"saina-nehwal",b:"Enerx",t:"Saina Nehwal",c:"Celebrity",d:"A brand film for Enerx sports insoles with brand ambassador Saina Nehwal."},
+];
+P.forEach(p => { p.full = `clips/full/${p.id}.mp4`; });
+const BY = Object.fromEntries(P.map(p => [p.id, p]));
+const HAS = new Set(P.map(p => p.id));
+const LOGOS = {"IKEA":["logos/ikea.svg"],"Kamal Watch Co.":["logos/kamal-watch-co.png","mid"],"Emaar":["logos/emaar.svg"],"V2 Fitness Zone":["logos/v2-fitness-zone.png","tall"],"Sapphire Dental Clinic":["logos/sapphire-dental.png","tall"],"Enerx":["logos/enerx.png","mid"],"Asli Affair":["logos/asli-affair.png","mid"]};
+const clip = id => `clips/${id}.mp4`;
+const CATS = ["Real Estate","F&B","Fitness","Automotive","Sports","Events","Esports","Fashion","Beauty","Campaigns","Medical"];
+const ROWS = [
+  {h:"Top 5 This Year",s:"Studio picks",ids:["T7Ok-Id9Z2M","v2-recovery","Bo26RnfMu7A","laham","G3QMHllqDnw"],rank:true},
+  {h:"Categories",cat:true},
+  {h:"Star Cast",s:"Celebrities we've shot and edited",ids:["jr-ntr","mohammed-siraj","sania-mirza","saina-nehwal"]},
+];
+const BRANDS = ["IKEA","V2 Fitness Zone","Emaar","Kamal Watch Co.","Enerx","Sapphire Dental Clinic","Asli Affair","Prime Estate","Ingens Motors","4 Season","House of Happiness","Muscle Hunk Gym","Rugby Premier League","Gamers Guild","Legacy Fight Club","Jash-e-Bazaar","SIO"];
+
+const esc = s => s.replace(/&/g,"&amp;");
+const thumb = id => `thumbs/${id}.jpg`;
+const yt = id => `https://youtube.com/shorts/${id}`;
+const card = id => {
+  const p = BY[id];
+  return `<button class="card" data-open="${id}"${HAS.has(id) ? ` data-clip="${id}"` : ""} aria-label="${esc(p.b)}: ${esc(p.t)}">
+    <img src="${thumb(id)}" alt="" loading="lazy"><div class="shade"></div>
+    <div class="ttl"><span class="brand">${esc(p.b)}</span>${esc(p.t)}</div>
+    <div class="info"><strong>${esc(p.b)}</strong>${esc(p.t)} · ${esc(p.c)}</div>
+    <div class="prog"></div></button>`;
+};
+const $ = id => document.getElementById(id);
+
+$("work").innerHTML = ROWS.map(r => r.cat ? `
+  <section class="row" id="categories"><h2>${r.h} <small>Pick one</small></h2>
+  <div class="cats" role="group" aria-label="Categories">${CATS.map((c,k) => `<button class="cat" data-cat="${c}" aria-pressed="${k===0}">${esc(c)}<small>${((n) => n === 1 ? "1 film" : `${n} films`)(P.filter(p => p.c===c).length)}</small></button>`).join("")}</div>
+  <div class="track" id="catTrack"></div></section>` : `
+  <section class="row"><h2>${r.h}${r.s ? ` <small>${r.s}</small>` : ""}</h2>
+  <div class="track">${r.ids.map((id,k) => r.rank ? `<div class="rank"><span class="n">${k+1}</span>${card(id)}</div>` : card(id)).join("")}</div></section>`).join("");
+// Logo strip: two identical sets side by side, scrolled right to left in a loop
+const logoSet = BRANDS.map(b => `<button type="button" class="logo" data-brand="${esc(b)}" aria-label="See films for ${esc(b)}">${LOGOS[b] ? `<img src="${LOGOS[b][0]}" alt="${esc(b)}"${LOGOS[b][1] ? ` class="${LOGOS[b][1]}"` : ""}>` : esc(b)}</button>`).join("");
+$("brandGrid").innerHTML = `<div class="marquee-set" aria-hidden="true">${logoSet}</div><div class="marquee-set">${logoSet}</div><div class="marquee-set" aria-hidden="true">${logoSet}</div>`;
+
+// The strip drifts right to left on its own. Swiping (trackpad, touch) or dragging (mouse)
+// takes over; the drift resumes shortly after the hand lets go.
+(() => {
+  const strip = document.querySelector(".marquee");
+  const SPEED = 40;               // px per second
+  const RESUME_AFTER = 900;       // ms after the last swipe or drag
+  let setW = 0, pos = 0, last = performance.now(), heldUntil = 0, dragging = false, dragX = 0;
+  const measure = () => { setW = strip.querySelector(".marquee-set").offsetWidth; pos = setW; strip.scrollLeft = pos; };
+  const wrap = () => {
+    if (pos >= setW * 2) pos -= setW;
+    else if (pos < setW * 0.5) pos += setW;
+  };
+  const hold = () => { heldUntil = performance.now() + RESUME_AFTER; };
+  strip.addEventListener("wheel", e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) hold(); }, { passive: true });
+  strip.addEventListener("touchstart", hold, { passive: true });
+  strip.addEventListener("touchmove", hold, { passive: true });
+  let pressed = false, dragged = false, startX = 0;
+  strip.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    pressed = true; dragged = false; startX = dragX = e.clientX; hold();
+  });
+  strip.addEventListener("pointermove", e => {
+    if (!pressed) return;
+    if (!dragged && Math.abs(e.clientX - startX) > 6) { dragged = dragging = true; strip.classList.add("dragging"); strip.setPointerCapture(e.pointerId); }
+    if (dragging) { strip.scrollLeft -= e.clientX - dragX; dragX = e.clientX; hold(); }
+  });
+  const endDrag = () => { pressed = false; dragging = false; strip.classList.remove("dragging"); hold(); };
+  // A drag across the strip shouldn't count as a click on the logo under the pointer
+  strip.addEventListener("click", e => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
+  strip.addEventListener("pointerup", endDrag);
+  strip.addEventListener("pointercancel", endDrag);
+  strip.addEventListener("scroll", () => {
+    if (performance.now() < heldUntil) { pos = strip.scrollLeft; wrap(); if (Math.abs(pos - strip.scrollLeft) > 1) strip.scrollLeft = pos; }
+  }, { passive: true });
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  function tick(now){
+    const dt = Math.min(now - last, 100) / 1000; last = now;
+    if (setW && !still.matches && now >= heldUntil && !dragging) {
+      pos += SPEED * dt; wrap(); strip.scrollLeft = pos;
+    }
+    requestAnimationFrame(tick);
+  }
+  const start = () => { measure(); requestAnimationFrame(tick); };
+  const imgs = [...strip.querySelectorAll("img")];
+  Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))).then(start);
+  addEventListener("resize", measure);
+})();
+$("statFilms").textContent = P.length;
+
+function showCat(c){
+  document.querySelectorAll(".cat").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === c));
+  $("catTrack").innerHTML = P.filter(p => p.c === c).map(p => card(p.id)).join("");
+}
+showCat(CATS[0]);
+
+const modal = $("modal");
+let current = null;
+function open(id){
+  const p = BY[id];
+  current = id;
+  $("mBg").style.backgroundImage = `url(${thumb(id)})`;
+  $("mImg").src = p.wide ? `thumbs/${id}-wide.jpg` : thumb(id);
+  modal.querySelector(".sheet").classList.toggle("wide", !!p.wide);
+  $("mPoster").href = p.full ? "#top" : yt(id);
+  $("mPoster").target = p.full ? "_self" : "_blank";
+  $("mPoster").classList.remove("full");
+  const v = $("mVid");
+  v.controls = false; v.loop = true; v.muted = true;
+  if (HAS.has(id) && !p.wide) { v.src = clip(id); v.hidden = false; v.play().catch(() => {}); }
+  else { v.pause(); v.removeAttribute("src"); v.hidden = true; }
+  if (!reel.muted) setSound(false);
+  $("mPoster").setAttribute("aria-label", p.full ? `Play ${p.t} with sound` : `Play ${p.b}: ${p.t} on YouTube`);
+  $("mBrand").textContent = p.b;
+  $("mTitle").textContent = p.t;
+  $("mMeta").innerHTML = `${esc(p.c)} <i>·</i> Lenxpedia Studios`;
+  $("mDesc").textContent = p.d;
+  const same = P.filter(q => q.c === p.c && q.id !== id), rest = P.filter(q => q.c !== p.c);
+  $("mMore").innerHTML = [...same, ...rest].slice(0, 8).map(q => card(q.id)).join("");
+  $("mCredits").innerHTML = `<dt>Client</dt><dd>${esc(p.b)}</dd><dt>Category</dt><dd>${esc(p.c)}</dd>${p.via ? `<dt>Produced via</dt><dd>${esc(p.via)}</dd>` : ""}<dt>Production</dt><dd>Lenxpedia Studios</dd><dt>Script, shoot &amp; edit</dt><dd>Lenxpedia Studios</dd>`;
+  setTab("more");
+  const sheet = modal.querySelector(".sheet");
+  sheet.classList.remove("anim"); void sheet.offsetWidth; sheet.classList.add("anim");
+  modal.hidden = false;
+  modal.querySelector(".sheet").scrollTop = 0;
+  $("mClose").focus();
+}
+function close(){ modal.hidden = true; $("mVid").pause(); }
+// Brand preview: every film for one client, opened from the logo strip
+const brandModal = $("brandModal");
+function openBrand(name){
+  const films = P.filter(p => p.b === name);
+  if (!films.length) return;
+  $("bTitle").textContent = name;
+  $("bLogo").innerHTML = LOGOS[name] ? `<img src="${LOGOS[name][0]}" alt=""${LOGOS[name][1] ? ` class="${LOGOS[name][1]}"` : ""}>` : "";
+  $("bGrid").innerHTML = films.map(f => card(f.id)).join("");
+  const sheet = brandModal.querySelector(".sheet");
+  sheet.classList.remove("anim"); void sheet.offsetWidth; sheet.classList.add("anim");
+  brandModal.hidden = false; sheet.scrollTop = 0; $("bClose").focus();
+}
+function closeBrand(){ brandModal.hidden = true; brandModal.querySelectorAll("video").forEach(v => v.pause()); }
+$("bClose").onclick = closeBrand;
+// Films hosted with the site play in place, full length with sound
+$("mPoster").addEventListener("click", e => {
+  const p = BY[current];
+  if (!p || !p.full) return;
+  e.preventDefault();
+  const v = $("mVid");
+  if (v.controls) return;
+  v.src = p.full; v.hidden = false; v.loop = false; v.muted = false; v.controls = true;
+  $("mPoster").classList.add("full");
+  v.play().catch(() => {});
+});
+// Keep phones upright when a vertical film goes full screen (Android; iPhone uses its own player)
+document.addEventListener("fullscreenchange", () => {
+  const el = document.fullscreenElement;
+  if (el && el.tagName === "VIDEO" && el.videoHeight > el.videoWidth && screen.orientation && screen.orientation.lock) {
+    screen.orientation.lock("portrait").catch(() => {});
+  }
+});
+function setTab(t){
+  $("tab-more").setAttribute("aria-selected", t === "more");
+  $("tab-credits").setAttribute("aria-selected", t === "credits");
+  $("pMore").hidden = t !== "more";
+  $("pCredits").hidden = t !== "credits";
+}
+document.addEventListener("click", e => {
+  const lg = e.target.closest("[data-brand]"); if (lg) { openBrand(lg.dataset.brand); return; }
+  if (e.target === brandModal) { closeBrand(); return; }
+  const c = e.target.closest("[data-cat]"); if (c) { showCat(c.dataset.cat); return; }
+  const cp = e.target.closest("[data-copy]");
+  if (cp) {
+    const done = () => { cp.textContent = "Copied"; setTimeout(() => cp.textContent = "Copy", 1600); };
+    const pick = () => { const r = document.createRange(); r.selectNodeContents(cp.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); cp.textContent = "Selected"; };
+    try { navigator.clipboard.writeText(cp.dataset.copy).then(done, pick); } catch { pick(); }
+    return;
+  }
+  const o = e.target.closest("[data-open]"); if (o) { open(o.dataset.open); return; }
+  if (e.target === modal) close();
+});
+$("mClose").onclick = close;
+$("tab-more").onclick = () => setTab("more");
+$("tab-credits").onclick = () => setTab("credits");
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!modal.hidden) close(); else if (!brandModal.hidden) closeBrand();
+});
+
+// Hover previews: play the silent clip while the pointer is over a card
+const canHover = matchMedia("(hover: hover)");
+function startClip(c){
+  let v = c.querySelector("video");
+  if (!v) {
+    v = document.createElement("video");
+    v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto";
+    v.src = clip(c.dataset.clip);
+    c.insertBefore(v, c.querySelector(".shade"));
+  }
+  v.currentTime = 0;
+  v.play().catch(() => {});
+  c.classList.add("playing");
+}
+function stopClip(c){
+  const v = c.querySelector("video");
+  if (v) v.pause();
+  c.classList.remove("playing");
+}
+document.addEventListener("pointerover", e => {
+  const c = e.target.closest(".card[data-clip]");
+  if (c && canHover.matches && !c.contains(e.relatedTarget)) startClip(c);
+});
+document.addEventListener("pointerout", e => {
+  const c = e.target.closest(".card[data-clip]");
+  if (c && !c.contains(e.relatedTarget)) stopClip(c);
+});
+
+// Showreel sound toggle
+const reel = $("reelVid");
+function setSound(on){
+  reel.muted = !on;
+  $("sndTxt").textContent = on ? "Sound on" : "Sound off";
+  $("sndWave").setAttribute("d", on ? "M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" : "M23 9l-6 6M17 9l6 6");
+  $("snd").setAttribute("aria-pressed", on);
+  if (on) reel.play().catch(() => {});
+}
+$("snd").onclick = () => setSound(reel.muted);
+
+// Intro: plays on every page load (new tab or reload) and cannot be skipped.
+// The aperture button in the menu replays it over wherever the visitor is on the page.
+const Intro = (() => {
+  const root = document.documentElement, NS = "http://www.w3.org/2000/svg";
+  const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  const easeOut = k => 1 - Math.pow(1 - k, 3);
+  const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const HOLD = .5, ROT_END = Math.PI / 6 + Math.PI;
+  const T = {fade:[0,.5], grow:[.4,1.4], close:[.6,1.4], hold:[1.4,1.4+HOLD], snap:[1.4+HOLD,1.48+HOLD], blink:[1.5+HOLD,1.7+HOLD], open:[1.65+HOLD,2.5+HOLD], len:2.5+HOLD};
+  const FADE_IN = .6;   // replay only: the page fades to black before the name appears
+
+  function play({replay = false} = {}){
+    return new Promise(done => {
+      let box = replay ? null : document.getElementById("intro");
+      if (!box) {
+        box = document.createElement("div"); box.id = "intro"; box.setAttribute("aria-hidden", "true");
+        box.innerHTML = "<svg></svg>"; document.body.appendChild(box);
+      }
+      box.style.background = "transparent";
+      const svgEl = box.querySelector("svg");
+      const mk = (tag, attrs = {}, parent = svgEl) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); parent.appendChild(el); return el; };
+      const defs = mk("defs");
+      const lg = mk("linearGradient", {id:"bladeFill", x1:"0", y1:"0", x2:"1", y2:"1"}, defs);
+      mk("stop", {offset:"0", "stop-color":"#163c42"}, lg); mk("stop", {offset:"1", "stop-color":"#06171a"}, lg);
+      const rg = mk("radialGradient", {id:"blinkGlow"}, defs);
+      mk("stop", {offset:"0", "stop-color":"#bdbdbd"}, rg); mk("stop", {offset:"1", "stop-color":"#bdbdbd", "stop-opacity":"0"}, rg);
+      const bg = mk("rect", {x:0, y:0, fill:"#071A1D", opacity: replay ? "0" : "1"});
+      const shake = mk("g");
+      const name = mk("g", {fill:"#fff", "fill-opacity":"0"}, shake);
+      const l1 = mk("text", {"text-anchor":"middle", "font-family":"Big Shoulders Display, Arial Narrow, sans-serif", "font-weight":"900", "lengthAdjust":"spacingAndGlyphs"}, name);
+      const l2 = mk("text", {"text-anchor":"middle", "font-family":"Big Shoulders Display, Arial Narrow, sans-serif", "font-weight":"700", "lengthAdjust":"spacing"}, name);
+      l1.textContent = "LENXPEDIA"; l2.textContent = "STUDIOS";
+      const blades = Array.from({length: 6}, () => mk("polygon", {fill:"url(#bladeFill)", stroke:"rgba(255,255,255,.32)", "stroke-width":"1.2", "stroke-linejoin":"round"}, shake));
+      const glow = mk("rect", {x:0, y:0, fill:"url(#blinkGlow)", opacity:"0"});
+
+      let W, H, D, R, cx, cy;
+      const size = () => {
+        W = innerWidth; H = innerHeight; cx = W / 2; cy = H / 2;
+        D = Math.hypot(W, H) / 2; R = Math.min(W, H) * .28;
+        svgEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        for (const r of [bg, glow]) { r.setAttribute("width", W); r.setAttribute("height", H); }
+        const k = R / 78;   // proportions tuned on the storyboard, where the opening was 78
+        l1.setAttribute("font-size", 34 * k); l1.setAttribute("textLength", 112 * k); l1.setAttribute("y", 4 * k);
+        l2.setAttribute("font-size", 13 * k); l2.setAttribute("textLength", 112 * k); l2.setAttribute("y", 22 * k);
+      };
+      const setBlades = (rOpen, rot) => {
+        const rOuter = rOpen + D * 2.2;
+        blades.forEach((b, i) => {
+          const a0 = rot + i * Math.PI / 3, a1 = a0 + Math.PI / 3;
+          b.setAttribute("points", [[rOpen, a0], [rOpen, a1], [rOuter, a1 + .5], [rOuter, a0 + .5]]
+            .map(([r, a]) => `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`).join(" "));
+        });
+      };
+      let released = false;
+      const release = () => { if (released) return; released = true; box.style.pointerEvents = "none"; root.classList.remove("intro-playing"); };
+      const lead = replay ? FADE_IN : 0;
+      const frame = t => {
+        if (t < 0) { bg.setAttribute("opacity", seg(t, -lead, 0).toFixed(3)); setBlades(D * 1.15, ROT_END - .9); return; }
+        bg.setAttribute("opacity", "1");
+        let o = seg(t, ...T.fade), sc = lerp(.5, 1, ease(seg(t, ...T.grow))), rOpen = D * 1.15, rot = ROT_END - .9, gl = 0, dx = 0, dy = 0;
+        if (t >= T.close[0]) { const k = easeOut(seg(t, ...T.close)); rOpen = lerp(D * 1.15, R, k); rot = lerp(ROT_END - .9, ROT_END, k); }
+        if (t >= T.hold[0]) sc = lerp(1, 1.03, seg(t, ...T.hold));
+        if (t >= T.snap[0]) {
+          const k = seg(t, ...T.snap); rOpen = lerp(R, 0, k); rot = ROT_END + .25 * k;
+          if (t < T.snap[1] + .08) { const m = Math.min(W, H) / 180; dx = Math.sin(t * 140) * 3 * m; dy = Math.cos(t * 110) * 2 * m; }
+        }
+        if (t >= T.blink[0]) { gl = Math.sin(Math.PI * seg(t, ...T.blink)) * .3; o = 0; bg.setAttribute("opacity", "0"); }
+        if (t >= T.open[0]) { const k = ease(seg(t, ...T.open)); rOpen = lerp(0, D * 1.2, k); rot = lerp(ROT_END + .25, ROT_END + 1.1, k); release(); }
+        name.setAttribute("transform", `translate(${cx} ${cy}) scale(${(sc * .92).toFixed(4)})`);
+        name.setAttribute("fill-opacity", o.toFixed(3));
+        shake.setAttribute("transform", `translate(${dx.toFixed(1)} ${dy.toFixed(1)})`);
+        setBlades(Math.max(rOpen, .5), rot);
+        glow.setAttribute("opacity", gl.toFixed(3));
+      };
+      // Gentle version for people who turn off motion: the name fades in, holds, and the screen fades away.
+      const calmFrame = t => {
+        setBlades(D * 2, 0);
+        name.setAttribute("transform", `translate(${cx} ${cy}) scale(.92)`);
+        name.setAttribute("fill-opacity", Math.max(0, Math.min(seg(t, 0, .5), 1 - seg(t, 1.7, 2.2))).toFixed(3));
+        bg.setAttribute("opacity", (t < 0 ? seg(t, -lead, 0) : 1 - seg(t, 1.8, 2.3)).toFixed(3));
+        if (t >= 1.8) release();
+      };
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const draw = calm ? calmFrame : frame, len = calm ? 2.3 : T.len;
+      root.classList.add("intro-playing");
+      size(); draw(-lead);
+      addEventListener("resize", size);
+      let start = null;
+      const step = now => {
+        if (start === null) start = now;
+        const t = Math.min((now - start) / 1000 - lead, len);
+        draw(t);
+        if (t < len) requestAnimationFrame(step);
+        else { release(); box.remove(); removeEventListener("resize", size); done(); }
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  return {play};
+})();
+
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+scrollTo(0, 0);
+// Wait briefly for the display font so the name never flashes in a fallback face.
+const fontReady = document.fonts ? document.fonts.load('900 40px "Big Shoulders Display"').catch(() => {}) : Promise.resolve();
+Promise.race([fontReady, new Promise(r => setTimeout(r, 1200))]).then(() => Intro.play());
+
+const replayBtn = document.getElementById("replayIntro");
+replayBtn.addEventListener("click", () => {
+  if (replayBtn.disabled || document.documentElement.classList.contains("intro-playing")) return;
+  replayBtn.disabled = true;
+  if (!reel.muted) setSound(false);
+  Intro.play({replay: true}).then(() => { replayBtn.disabled = false; });
+});
+</script>
+
+</body></html>
