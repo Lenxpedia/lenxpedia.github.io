@@ -677,6 +677,9 @@ $("snd").onclick = () => setSound(reel.muted);
 function onReel(){ document.documentElement.classList.toggle("on-reel", phone.matches && scrollY < innerHeight * .55); }
 addEventListener("scroll", onReel, {passive: true}); phone.addEventListener("change", () => { onReel(); setSound(!reel.muted); });
 onReel(); setSound(!reel.muted);
+// Scrolled past the showreel: mute it so it doesn't play under the rest of the page
+function muteWhenPast(){ const r = reel.getBoundingClientRect(); if (!reel.muted && (r.bottom < r.height * .15 || r.top > innerHeight)) setSound(false); }
+addEventListener("scroll", muteWhenPast, {passive: true});
 
 // Intro: plays on every page load (new tab or reload) and cannot be skipped.
 // The aperture button in the menu replays it over wherever the visitor is on the page.
