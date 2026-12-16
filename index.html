@@ -262,6 +262,30 @@ video:-webkit-full-screen{object-fit:contain;background:#000}
 #intro svg{display:block;width:100%;height:100%}
 html.intro-playing{overflow:hidden}
 html.intro-playing .hero-copy>*,html.intro-playing .reel,html.intro-playing .hero-media{animation-play-state:paused}
+/* Phone: the showreel gets the whole first screen; words and buttons come after one scroll */
+.reel-name,.reel-scroll{display:none}
+@media (max-width:760px){
+  .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:0;gap:0;overflow:visible}
+  .reel{order:-1}
+  .hero::after{display:none}
+  .reel{position:relative;inset:auto;z-index:auto;width:100%;height:100svh;min-height:560px;aspect-ratio:auto;margin:0;border-radius:0;border:0;box-shadow:none}
+  .reel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,26,29,.6),transparent 20%,transparent 66%,rgba(7,26,29,.95))}
+  .reel-tag,.reel-snd{z-index:2}
+  .reel-tag{top:calc(18px + env(safe-area-inset-top,0px));font-size:11px;padding:6px 10px}
+  .reel-snd{top:calc(12px + env(safe-area-inset-top,0px));padding:11px 18px;font-size:15px;background:var(--accent);color:var(--on-accent);border:0;box-shadow:0 0 0 6px rgba(255,122,61,.25)}
+  .reel-snd svg{width:18px;height:18px}
+  .reel-snd[aria-pressed="true"]{background:rgba(0,0,0,.55);color:#fff;box-shadow:none}
+  .reel-name{display:block;position:absolute;z-index:2;left:0;right:0;bottom:calc(112px + env(safe-area-inset-bottom,0px));text-align:center;font-family:var(--display);font-weight:900;font-size:34px;line-height:1;letter-spacing:.05em;text-transform:uppercase;pointer-events:none}
+  .reel-scroll{display:flex;flex-direction:column;align-items:center;gap:10px;position:absolute;z-index:2;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom,0px));font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--fg);text-decoration:none}
+  .reel-scroll::after{content:"";width:2px;height:40px;background:linear-gradient(var(--accent-2),transparent);animation:drip 1.8s ease-in-out infinite}
+  .hero-copy{padding:56px max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px));max-width:none}
+  .hero h1{font-size:clamp(64px,19vw,96px)}
+  .ctas{flex-direction:column;align-items:stretch}
+  .ctas .btn{justify-content:center;padding:15px}
+  .rail{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  html.on-reel .rail{transform:translateY(110%)}
+}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 </style>
 <script>document.documentElement.classList.add("intro-playing");</script>
 
@@ -281,7 +305,7 @@ html.intro-playing .hero-copy>*,html.intro-playing .reel,html.intro-playing .her
 <main id="top">
   <section class="hero gut">
     <div class="hero-media"><video src="clips/showreel-bg.mp4" muted autoplay loop playsinline aria-hidden="true"></video></div>
-    <div class="hero-copy">
+    <div class="hero-copy" id="after-reel">
       <span class="eyebrow">Video production house · Since 2022</span>
       <h1>Lenxpedia<span>Studios</span></h1>
       <div class="meta">Commercials <i>·</i> Shooting worldwide <i>·</i> Script to screen</div>
@@ -292,7 +316,7 @@ html.intro-playing .hero-copy>*,html.intro-playing .reel,html.intro-playing .her
         <a class="btn btn-ghost" href="#categories">Browse the work</a>
       </div>
     </div>
-    <div class="reel"><video id="reelVid" src="clips/showreel.mp4" poster="thumbs/showreel.jpg" muted autoplay loop playsinline aria-label="Lenxpedia Studios showreel"></video><span class="reel-tag">Showreel</span><button class="reel-snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndWave" d="M23 9l-6 6M17 9l6 6"/></svg><span id="sndTxt">Sound off</span></button></div>
+    <div class="reel"><video id="reelVid" src="clips/showreel.mp4" poster="thumbs/showreel.jpg" muted autoplay loop playsinline aria-label="Lenxpedia Studios showreel"></video><span class="reel-tag">Showreel</span><span class="reel-name" aria-hidden="true">Lenxpedia Studios</span><a class="reel-scroll" href="#after-reel">Scroll</a><button class="reel-snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="sndWave" d="M23 9l-6 6M17 9l6 6"/></svg><span id="sndTxt">Sound off</span></button></div>
   </section>
 
   <section class="gut" id="brands" style="padding-block:clamp(28px,4vw,56px) clamp(40px,6vw,88px)">
@@ -640,14 +664,19 @@ document.addEventListener("pointerout", e => {
 
 // Showreel sound toggle
 const reel = $("reelVid");
+const phone = matchMedia("(max-width:760px)");
 function setSound(on){
   reel.muted = !on;
-  $("sndTxt").textContent = on ? "Sound on" : "Sound off";
+  $("sndTxt").textContent = on ? "Sound on" : (phone.matches ? "Tap for sound" : "Sound off");
   $("sndWave").setAttribute("d", on ? "M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" : "M23 9l-6 6M17 9l6 6");
   $("snd").setAttribute("aria-pressed", on);
   if (on) reel.play().catch(() => {});
 }
 $("snd").onclick = () => setSound(reel.muted);
+// Phone: menu bar stays hidden while the showreel fills the screen
+function onReel(){ document.documentElement.classList.toggle("on-reel", phone.matches && scrollY < innerHeight * .55); }
+addEventListener("scroll", onReel, {passive: true}); phone.addEventListener("change", () => { onReel(); setSound(!reel.muted); });
+onReel(); setSound(!reel.muted);
 
 // Intro: plays on every page load (new tab or reload) and cannot be skipped.
 // The aperture button in the menu replays it over wherever the visitor is on the page.
